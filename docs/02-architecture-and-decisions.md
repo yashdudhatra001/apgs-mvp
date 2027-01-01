@@ -363,7 +363,7 @@ Timing values such as the 5-second grace period stay in code. The policy says *w
 
 ### D-17 · Privacy-respecting log
 
-**Decision.** A local text file. It records distance to the premise instead of coordinates, and it never records phone numbers. The app has no `INTERNET` permission.  
+**Decision.** A local text file. It records distance to the premise instead of coordinates, and it never records phone numbers or the names of networks outside the policy. The app has no `INTERNET` permission.  
 **Why.** A location history of employees would be a privacy problem created by a privacy project. Distance answers every question the test report asks.  
 **Rejected.** *Database:* the file is read by people and spreadsheets, not queried. *Crash reporting services:* send data off the phone.  
 **What it costs.** Someone has to collect logs over USB.  
@@ -445,7 +445,7 @@ Platform services, except where a vendor changes them, come from the Android Ope
 ### Privacy of the people testing
 
 - Written consent that covers location, the locked location setting, and possible microphone silence.
-- Logs contain premise names, times and distances only.
+- Logs contain premise names, premise Wi-Fi details, distances, and the times of events and calls. The full list is in the [privacy assessment](03-stories-privacy-approvals.md#3-privacy-assessment).
 - Delete logs from the phones when the report is complete.
 
 ---

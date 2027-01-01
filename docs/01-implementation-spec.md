@@ -686,7 +686,7 @@ One line per event, written to a file and to Logcat with the tag `APGS`:
 |---|---|---|
 | `SERVICE_START` | `reason=` boot, app, crash restart, call | Service |
 | `POLICY_LOADED` / `POLICY_REJECTED` | `source=` `premises=` / `problems=` | Policy repository |
-| `WIFI_CONNECTED` / `WIFI_LOST` | `ssid=` `bssid=` | Service |
+| `WIFI_CONNECTED` / `WIFI_LOST` | `ssid=` `bssid=` for a premise network, `network=other` for any other | Service |
 | `LOCATION_UPDATE` | `premise=` `distance_m=` `accuracy_m=` `mock=` | Service |
 | `LOCATION_SERVICES_ON` / `_OFF` | | Service |
 | `PHONE_CALL_START` / `_END` | No phone numbers, ever | Service |
@@ -700,6 +700,7 @@ One line per event, written to a file and to Logcat with the tag `APGS`:
 Rules:
 
 - `LOCATION_UPDATE` records the **distance to the premise, not coordinates**. A privacy tool should not keep a record of where a person goes.
+- **Never log the name or BSSID of a network that is not in the policy.** Home and café networks reveal where a person goes. If only the SSID matches (TC-17), log `network=other ssid_match=true`.
 - Log `LOCATION_UPDATE` when the geofence answer changes, and otherwise at most once a minute.
 - Keep the file under 1 MB. When full, rename it to `events.1.log` and start again.
 - Latency is measured by subtracting two timestamps in this file, so log the event when it *arrives*, before processing it.
